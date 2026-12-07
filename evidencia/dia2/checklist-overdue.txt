@@ -1,0 +1,38 @@
+ specs/overdue.md                                   | 42 ++++++++++++++++++++++
+ .../com/taskflow/controller/TaskController.java    |  8 +++++
+ .../java/com/taskflow/service/TaskService.java     |  8 +++++
+ .../com/taskflow/slice/TaskControllerTest.java     | 22 ++++++++++++
+ .../java/com/taskflow/unit/TaskServiceTest.java    | 29 +++++++++++++++
+ 5 files changed, 109 insertions(+)
+22	0	src/test/java/com/taskflow/slice/TaskControllerTest.java
+29	0	src/test/java/com/taskflow/unit/TaskServiceTest.java
+MUTANTE: quitado .sorted(TaskOrders.POR_FECHA) de vencidas()
+[ERROR] Tests run: 8, Failures: 1, Errors: 0, Skipped: 0
+[ERROR] BUILD FAILURE
+RESTAURADO: TaskService.java quedó exactamente como estaba.
++                .andExpect(jsonPath("$[1].title").value("Menos vencida"));
++                .filter(Task::estaVencida)
++                .sorted(TaskOrders.POR_FECHA)
+[INFO] Tests run: 69, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
++                .andExpect(jsonPath("$[1].title").value("Menos vencida"));
+MUTANTE: quitado .sorted(TaskOrders.POR_FECHA) de vencidas()
+[ERROR] Tests run: 8, Failures: 1, Errors: 0, Skipped: 0
+[ERROR] BUILD FAILURE
+RESTAURADO: TaskService.java quedó exactamente como estaba.
++                .andExpect(jsonPath("$[1].title").value("Menos vencida"));
++                .filter(Task::estaVencida)
++                .sorted(TaskOrders.POR_FECHA)
+[INFO] Tests run: 69, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
++                .andExpect(jsonPath("$[1].title").value("Menos vencida"));
+12	0	src/test/java/com/taskflow/slice/TaskControllerTest.java
+29	0	src/test/java/com/taskflow/unit/TaskServiceTest.java
++    /** GET /tasks/overdue — tareas vencidas, de la más antigua a la más reciente. */
++    /** Lista únicamente las tareas vencidas, de la más antigua a la más reciente. */
+MUTANTE: quitado .sorted(TaskOrders.POR_FECHA) de vencidas()
+[ERROR] Tests run: 8, Failures: 1, Errors: 0, Skipped: 0
+[ERROR] BUILD FAILURE
+RESTAURADO: TaskService.java quedó exactamente como estaba.
+[INFO] Tests run: 69, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
