@@ -1,5 +1,0 @@
- Plan: 23/1,500 (1% used)
-
-
-Plan       ■■■■■■■■■■■■■■■■■■■■ 6% used • resets in 24 days
-           96 / 1,500 AIC

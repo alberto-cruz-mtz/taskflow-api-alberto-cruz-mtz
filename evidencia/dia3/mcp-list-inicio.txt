@@ -1,0 +1,8 @@
+User servers:
+  codegraph (local)
+  engram (local)
+
+Builtin servers:
+  computer-use (local, disabled)
+  github-mcp-server (http)
+
