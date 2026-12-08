@@ -10,7 +10,7 @@ import org.springframework.stereotype.Component;
  * es el owner del proyecto 7 (eso es un DATO en la BD, no una ruta), así que la regla de negocio
  * "solo ADMIN u owner borra el proyecto" se expresa con @PreAuthorize invocando este bean:
  *
- *   @PreAuthorize("hasRole('ADMIN') or @projectSecurity.esOwner(#id, authentication.name)")
+ *   @PreAuthorize("hasRole('ADMIN') or @projectSecurity.esOwner(#p0, authentication.name)")
  *
  * El nombre del bean ('projectSecurity') es el de la clase con inicial minúscula: por eso el SpEL lo
  * referencia como @projectSecurity.
