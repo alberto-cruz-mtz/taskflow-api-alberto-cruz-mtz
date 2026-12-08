@@ -7,7 +7,7 @@ description: Verifica TaskFlow API de punta a punta con la app arrancada de verd
 
 Los tests con mocks no prueban que la app arranque, que la seguridad deje pasar la ruta ni que la
 base de datos devuelva lo que esperas. Esta skill lo comprueba con la app real y la semilla del
-perfil `h2`, usando el script `verificar.ps1` de esta misma carpeta.
+perfil `h2`, usando el script `verificar.sh` de esta misma carpeta.
 
 ## Cómo se usa
 
@@ -15,8 +15,8 @@ perfil `h2`, usando el script `verificar.ps1` de esta misma carpeta.
    arranca, la prueba y la apaga él solo.
 2. Desde la raíz del repositorio, ejecuta **exactamente**:
 
-   ```powershell
-   pwsh -NoProfile -File .github/skills/verificar-taskflow/verificar.ps1
+   ```bash
+   ./.github/skills/verificar-taskflow/verificar.sh
    ```
 
    Tarda de 30 segundos a 3 minutos (empaquetar + arrancar; medido: 52 s solo y 1 min 59 s dentro de una
@@ -36,7 +36,7 @@ Una línea por comprobación, `[OK]` o `[FALLA]`; debajo de cada `[FALLA]` salen
 | `/projects/{id}/summary` con `HTTP 404` en los proyectos 1, 2 y 3 | el endpoint no existe todavía (la ruta no está mapeada) |
 | `/projects/{id}/summary` con `HTTP 200` y números distintos, o `projectNameOk=False` | la lógica del conteo, el nombre del proyecto o los nombres de los campos no son los de la especificación |
 | `sin token responde 401` con otro código | se tocó `SecurityConfig` |
-| `Error inesperado: La semilla no termino tras 120 s` | el login de `ana` o `GET /tasks/9` no dieron 200: si se tocó `SecurityConfig`, el login o `DataSeeder`, es eso; si no, la máquina va lenta y se repite con `-EsperaMaxSeg 300` |
+| `Error inesperado: La semilla no termino tras 120 s` | el login de `ana` o `GET /tasks/9` no dieron 200: si se tocó `SecurityConfig`, el login o `DataSeeder`, es eso; si no, la máquina va lenta y se repite con `--espera-max-seg 300` |
 
 ## Qué respondes
 
