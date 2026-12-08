@@ -1,25 +1,5 @@
 package com.taskflow.slice;
 
-import com.taskflow.controller.TaskController;
-import com.taskflow.exception.TaskNotFoundException;
-import com.taskflow.exception.TaskStateException;
-import com.taskflow.exception.TaskValidationException;
-import com.taskflow.model.Priority;
-import com.taskflow.model.Task;
-import com.taskflow.model.TaskStatus;
-import com.taskflow.security.JwtAuthenticationFilter;
-import com.taskflow.service.ProjectService;
-import com.taskflow.service.TaskService;
-import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
-import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
-import org.springframework.http.MediaType;
-import org.springframework.test.context.bean.override.mockito.MockitoBean;
-import org.springframework.test.web.servlet.MockMvc;
-
-import java.util.Optional;
-
 import static org.hamcrest.Matchers.containsString;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.never;
@@ -28,6 +8,26 @@ import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+
+import java.util.Optional;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
+import org.springframework.http.MediaType;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
+import org.springframework.test.web.servlet.MockMvc;
+
+import com.taskflow.controller.TaskController;
+import com.taskflow.exception.TaskStateException;
+import com.taskflow.exception.TaskValidationException;
+import com.taskflow.model.Priority;
+import com.taskflow.model.Task;
+import com.taskflow.model.TaskStatus;
+import com.taskflow.security.JwtAuthenticationFilter;
+import com.taskflow.service.ProjectService;
+import com.taskflow.service.TaskService;
 
 /** Pruebas slice del contrato HTTP de PATCH /tasks/{id}/assignee. */
 @WebMvcTest(TaskController.class)
@@ -54,8 +54,8 @@ class ReasignarTareaControllerTest {
         when(taskService.reasignar(tarea, 2L)).thenReturn(reasignada);
 
         mockMvc.perform(patch("/tasks/4/assignee")
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"assigneeId\":2}"))
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("{\"assigneeId\":2}"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.assigneeId").value(2));
     }
@@ -68,8 +68,8 @@ class ReasignarTareaControllerTest {
                 .thenThrow(new TaskStateException("No se puede reasignar una tarea terminada."));
 
         mockMvc.perform(patch("/tasks/2/assignee")
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"assigneeId\":3}"))
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("{\"assigneeId\":3}"))
                 .andExpect(status().isUnprocessableEntity())
                 .andExpect(jsonPath("$.status").value(422))
                 .andExpect(jsonPath("$.message").value("No se puede reasignar una tarea terminada."));
@@ -80,8 +80,8 @@ class ReasignarTareaControllerTest {
         when(taskService.buscarPorId(99L)).thenReturn(Optional.empty());
 
         mockMvc.perform(patch("/tasks/99/assignee")
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"assigneeId\":2}"))
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("{\"assigneeId\":2}"))
                 .andExpect(status().isNotFound())
                 .andExpect(jsonPath("$.status").value(404));
     }
@@ -89,12 +89,12 @@ class ReasignarTareaControllerTest {
     @Test
     void patchAssignee_sinAssigneeId_devuelve400YSinReasignar() throws Exception {
         mockMvc.perform(patch("/tasks/6/assignee")
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content("{}"))
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("{}"))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.errors[0]").value(containsString("assigneeId")));
 
-        verify(taskService, never()).reasignar(any(Task.class), any(Long.class));
+        verify(taskService, never()).reasignar(any(Task.class), any());
     }
 
     private Task tarea(Long id, TaskStatus status, Long assigneeId) {
