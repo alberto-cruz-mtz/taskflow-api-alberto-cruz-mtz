@@ -349,6 +349,7 @@ else
 
         pedir '/projects/1/summary'
         informar 'GET /projects/1/summary sin token responde 401' "HTTP ${HTTP_CODE}" 'HTTP 401'
+        source "$(dirname "${BASH_SOURCE[0]}")/casos-assignee.sh"
     fi
 fi
 
