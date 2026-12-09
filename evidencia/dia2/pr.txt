@@ -1,1 +1,1 @@
-PR: git@github.com:alberto-cruz-mtz/taskflow-api/pull/1
+PR: https://github.com/alberto-cruz-mtz/taskflow-api-alberto-cruz-mtz/pull/1
